@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Forest</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <!-- Pantalla de inicio -->
+  <div id="inicio" class="pantalla activa">
+    <div class="contenedor">
+      <img src="imagenes/logo.jpg" alt="New Forest Logo" class="logo-grande">
+      <h1>🌿 New Forest 🌿</h1>
+      <p>Conoce, cuida y reforesta las plantas nativas de nuestra región</p>
+      <button onclick="mostrarPantalla('login')">Iniciar sesión</button>
+      <button onclick="mostrarPantalla('registro')">Registrarse</button>
+    </div>
+  </div>
+
+  <!-- Pantalla de inicio de sesión -->
+  <div id="login" class="pantalla">
+    <button class="btn-regresar" onclick="mostrarPantalla('inicio')">← Regresar</button>
+    <div class="contenedor">
+      <h2>Iniciar sesión</h2>
+      <input type="text" id="usuarioLogin" placeholder="Correo o nombre de usuario">
+      <input type="password" id="passwordLogin" placeholder="Contraseña">
+      <button onclick="iniciarSesion()">Entrar</button>
+      <p onclick="mostrarPantalla('registro')" class="link">¿No tienes cuenta? Regístrate</p>
+    </div>
+  </div>
+
+  <!-- Pantalla de registro -->
+  <div id="registro" class="pantalla">
+    <button class="btn-regresar" onclick="mostrarPantalla('inicio')">← Regresar</button>
+    <div class="contenedor">
+      <h2>Registro</h2>
+      <input type="text" id="nombreRegistro" placeholder="Nombre completo">
+      <input type="email" id="correoRegistro" placeholder="Correo electrónico">
+      <input type="text" id="usuarioRegistro" placeholder="Nombre de usuario">
+      <input type="password" id="passwordRegistro" placeholder="Contraseña">
+      <button onclick="registrarse()">Registrarse</button>
+      <p onclick="mostrarPantalla('login')" class="link">¿Ya tienes cuenta? Inicia sesión</p>
+    </div>
+  </div>
+
+  <!-- Pantalla principal -->
+  <div id="principal" class="pantalla">
+    <header>
+      <img src="imagenes/logo.jpg" alt="New Forest Logo" class="logo-header">
+      <h2>New Forest</h2>
+      
+      <div class="menu-icon" onclick="toggleMenu()">☰</div>
+      
+      <nav id="menuLateral" class="menu-lateral">
+      <a href="#catalogo" onclick="scrollToSection('catalogoPlantas')">🌱 Catálogo</a>
+      <a href="#regiones" onclick="scrollToSection('mapa')">🗺 Regiones</a>
+      <a href="#" onclick="mostrarPantalla('inicio')">🚪 Cerrar sesión</a>
+      </nav>
+    </header>
+
+    <!-- Sección de Catálogo de Plantas -->
+    <section id="catalogo" class="seccion-plantas">
+      <h3>🌱 Explora Plantas Nativas del Norte de Tamaulipas</h3>
+      <div class="buscador-plantas">
+        <input type="text" id="buscarPlanta" placeholder="Buscar planta por nombre..." oninput="filtrarPlantas()">
+      </div>
+
+      <div class="catalogo-plantas" id="catalogoPlantas"></div>
+    </section>
+
+    <!-- Sección de Búsqueda de Regiones -->
+    <section id="regiones" class="seccion-regiones">
+      <h3>🗺 Buscar Regiones de Reforestación</h3>
+      <div class="buscador">
+        <input type="text" id="regionInput" placeholder="Buscar región (ej. Reynosa)">
+        <button onclick="buscarRegion()">Buscar</button>
+      </div>
+      <section id="resultadoRegion"></section>
+      <div id="mapa"></div>
+    </section>
+  </div>
+
+  <!-- Modal para detalles de planta -->
+  <div id="modalPlanta" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar" onclick="cerrarModal()">&times;</span>
+      <div id="detallesPlanta"></div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menuLateral").classList.toggle("activo");
+    }
+    function scrollToSection(id) {
+      document.getElementById("menuLateral").classList.remove("activo");
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+    document.addEventListener("click", function(e) {
+      const menu = document.getElementById("menuLateral");
+      const icon = document.querySelector(".menu-icon");
+      if (!menu.contains(e.target) && !icon.contains(e.target)) {
+        menu.classList.remove("activo");
+      }
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f6fff5;
+  color: #2b4738;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  min-height: 100vh;
+}
+
+h1, h2 {
+  color: #3b6e47;
+}
+
+h3 {
+  color: #3b6e47;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+button {
+  background-color: #9fe8b3;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  margin: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #7fcf97;
+}
+
+input {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  width: 80%;
+  max-width: 300px;
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.link {
+  color: #4caf50;
+  cursor: pointer;
+}
+
+/* Header con logo */
+header {
+  background-color: #b9f3c8;
+  padding: 15px 20px;
+  color: #2d4737;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 60px;
+}
+
+.logo-header {
+  position: absolute;
+  left: 20px;
+  height: 60px;
+  width: auto;
+  max-width: 80px;
+  object-fit: contain;
+}
+
+header h2 {
+  margin: 0;
+  font-size: 1.5em;
+}
+
+/* Logo grande en pantalla de inicio */
+.logo-grande {
+  width: 200px;
+  height: auto;
+  max-width: 90%;
+  margin-bottom: 20px;
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pantalla {
+  display: none;
+  padding: 20px;
+  position: relative;
+}
+
+.pantalla.activa {
+  display: block;
+}
+
+/* Pantalla de inicio */
+#inicio {
+  padding: 0;
+}
+
+#inicio.activa {
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#inicio h1 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  margin-top: 10px;
+}
+
+#inicio p {
+  font-size: 1.2em;
+  margin-bottom: 30px;
+  color: #5a7a64;
+}
+
+/* Login y Registro */
+#login.activa, #registro.activa {
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Botón de regresar */
+.btn-regresar {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: #7fcf97;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.btn-regresar:hover {
+  background-color: #5fb878;
+  transform: translateX(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Secciones */
+.seccion-plantas {
+  margin: 30px auto;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+.seccion-regiones {
+  margin: 50px auto 30px;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+/* Buscador de plantas */
+.buscador-plantas {
+  margin: 20px auto;
+}
+
+.buscador-plantas input {
+  max-width: 500px;
+  width: 90%;
+}
+
+/* Catálogo de plantas */
+.catalogo-plantas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+  padding: 0 10px;
+}
+
+.tarjeta-planta {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.tarjeta-planta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta-planta img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.tarjeta-planta-info {
+  padding: 15px;
+}
+
+.tarjeta-planta h4 {
+  color: #3b6e47;
+  margin: 0 0 5px 0;
+  font-size: 1.2em;
+}
+
+.tarjeta-planta p {
+  color: #5a7a64;
+  font-size: 0.9em;
+  margin: 5px 0;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.6);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-contenido {
+  background-color: #ffffff;
+  margin: 5% auto;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 700px;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.cerrar {
+  color: #aaa;
+  float: right;
+  font-size: 35px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 20px;
+}
+
+.cerrar:hover {
+  color: #3b6e47;
+}
+
+.detalle-planta-img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.detalle-planta h2 {
+  color: #3b6e47;
+  margin-bottom: 10px;
+}
+
+.detalle-planta h4 {
+  color: #5a7a64;
+  font-weight: normal;
+  font-style: italic;
+  margin-top: 0;
+}
+
+.detalle-planta .seccion-info {
+  text-align: left;
+  margin-top: 20px;
+}
+
+.detalle-planta .seccion-info h3 {
+  color: #3b6e47;
+  border-bottom: 2px solid #9fe8b3;
+  padding-bottom: 5px;
+  margin-top: 25px;
+}
+
+.detalle-planta .seccion-info p {
+  color: #2b4738;
+  line-height: 1.6;
+}
+
+.detalle-planta .seccion-info ul {
+  color: #2b4738;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.buscador {
+  margin-top: 20px;
+  background-color: #eafbea;
+  padding: 15px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#mapa {
+  width: 90%;
+  height: 400px;
+  margin: 20px auto;
+  border-radius: 15px;
+  box-shadow: 0 0 10px #a0cfa3;
+}
+
+#resultadoRegion {
+  margin-top: 20px;
+  background-color: #d8f7df;
+  padding: 15px;
+  border-radius: 15px;
+  width: 85%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Responsive para pantallas pequeñas */
+@media (max-width: 1024px) {
+  body {
+    font-size: 16px;
+    padding: 0 10px;
+  }
+
+  header {
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .logo-header {
+    position: static;
+    margin-bottom: 10px;
+  }
+
+  header h2 {
+    font-size: 1.3em;
+  }
+
+  .catalogo-plantas {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  #mapa {
+    height: 350px;
+  }
+}
+
+/* Celulares en orientación vertical */
+@media (max-width: 768px) {
+  #inicio h1 {
+    font-size: 2em;
+  }
+
+  #inicio p {
+    font-size: 1em;
+    padding: 0 10px;
+  }
+
+  input {
+    width: 90%;
+    font-size: 1em;
+  }
+
+  button {
+    width: 80%;
+    font-size: 1em;
+  }
+
+  .catalogo-plantas {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .tarjeta-planta img {
+    height: 160px;
+  }
+
+  #mapa {
+    width: 95%;
+    height: 300px;
+  }
+
+  .modal-contenido {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .detalle-planta-img {
+    max-height: 250px;
+  }
+}
+
+/* Celulares pequeños o pantallas muy reducidas */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  h1, h2 {
+    font-size: 1.4em;
+  }
+
+  h3 {
+    font-size: 1em;
+  }
+
+  .logo-grande {
+    width: 150px;
+  }
+
+  .btn-regresar {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  button {
+    width: 90%;
+    font-size: 0.9em;
+  }
+
+  .buscador input {
+    width: 90%;
+  }
+
+  #mapa {
+    height: 250px;
+  }
+}
+
+/* Pantallas muy grandes o monitores 4K */
+@media (min-width: 1600px) {
+  body {
+    font-size: 18px;
+  }
+
+  .catalogo-plantas {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  .tarjeta-planta img {
+    height: 250px;
+  }
+
+  #mapa {
+    height: 500px;
+  }
+}
+/* ================================
+   🌿 Menú lateral responsivo
+================================ */
+
+.menu-icon {
+  position: absolute;
+  right: 20px;
+  font-size: 1.8em;
+  cursor: pointer;
+  color: #2b4738;
+  z-index: 1001;
+  user-select: none;
+}
+
+/* Menú lateral oculto */
+.menu-lateral {
+  position: fixed;
+  top: 0;
+  right: -250px; /* oculto fuera de la pantalla */
+  width: 250px;
+  height: 100%;
+  background-color: #b9f3c8;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 80px;
+  transition: right 0.3s ease;
+  z-index: 1000;
+}
+
+.menu-lateral.activo {
+  right: 0;
+}
+
+.menu-lateral a {
+  text-decoration: none;
+  color: #2b4738;
+  font-weight: 600;
+  padding: 15px 25px;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+
+.menu-lateral a:hover {
+  background-color: #b1ebc1;
+  color: white;
+}
+
+/* Ajustes en pantallas pequeñas */
+@media (max-width: 600px) {
+  .menu-icon {
+    font-size: 1.6em;
+    right: 15px;
+  }
+
+  .menu-lateral {
+    width: 200px;
+  }
+
+  .menu-lateral a {
+    font-size: 0.95em;
+    padding: 12px 20px;
+  }
+}
